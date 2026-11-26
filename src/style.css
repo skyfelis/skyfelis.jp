@@ -1,0 +1,44 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light; --ink: #172033; --accent: #397db8; --line: #dbe7f0; --tint: #f4f8fc; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: white;
+  font-family: Inter, "Helvetica Neue", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+#root { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.wrap { width: min(100%, 1200px); margin-inline: auto; padding-inline: 1.5rem; }
+header { border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: .4rem; padding-block: 1.25rem; font-size: .9rem; letter-spacing: .08em; color: #52657a; }
+.brand img { width: 1rem; height: 1rem; }
+.hero { position: relative; isolation: isolate; display: grid; align-items: center; flex: 1; background: var(--tint); border-bottom: 1px solid var(--line); }
+.photo { position: absolute; inset: 0 0 0 auto; z-index: -1; width: 55%; height: 100%; object-fit: cover; object-position: 40% 42%; mask-image: linear-gradient(to right, transparent, black 32%); }
+.content { padding-block: 3.5rem; }
+h1 { margin: 0 0 1.8rem; font-weight: 400; font-size: clamp(1.5rem, 2.6vw, 2.25rem); letter-spacing: -.035em; }
+h1::before { content: ""; display: block; width: 3rem; height: .23rem; margin-bottom: 1.4rem; background: var(--accent); border-radius: 1rem; }
+ul { list-style: none; margin: 0; padding: 0; }
+li + li { margin-top: .65rem; }
+a { display: inline-grid; gap: .2rem; padding-block: .35rem; text-decoration: none; }
+.name { color: #28689f; font-size: clamp(1.1875rem, 1.5vw, 1.375rem); }
+.domain { color: #52657a; font-size: 1rem; }
+a:hover .name, a:focus-visible .name { text-decoration: underline; text-underline-offset: .22em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (width > 48rem) {
+  .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo { width: 50%; }
+  .content {
+    grid-column: 1;
+    justify-self: end;
+    width: min(100%, 600px);
+    margin-inline: 0;
+    padding-right: 2rem;
+    overflow-wrap: anywhere;
+  }
+  h1 { text-wrap: balance; }
+}
+@media (max-width: 48rem) {
+  .hero { grid-template-rows: auto 1fr; }
+  .photo { position: static; display: block; width: 100%; height: 40dvh; object-position: 44% 42%; mask-image: none; }
+  .content { padding-block: 2rem 3rem; }
+}
